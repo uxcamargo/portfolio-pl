@@ -3,25 +3,6 @@
   var $$ = function (s) { return document.querySelectorAll(s); };
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function press(buttons, active) {
-    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === active)); });
-  }
-
-  // Seletor de idioma do site: só português por enquanto
-  var status = $('.lang-status');
-  var notes = {
-    es: ['es', 'La versión en español llega pronto.'],
-    en: ['en', 'The English version is coming soon.'],
-    pt: ['pt-BR', '']
-  };
-  $$('[data-site-lang]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var note = notes[b.dataset.siteLang];
-      status.lang = note[0];
-      status.textContent = note[1];
-    });
-  });
-
   // Voltar ao topo
   var toTop = $('.to-top');
   function showTop() { toTop.hidden = window.scrollY < window.innerHeight; }
@@ -30,19 +11,17 @@
     showTop();
   }
 
-  // Espécime: o título inteiro troca de idioma
+  // Espécime: ao apontar um idioma, o bloco verde mostra letras dele
   var word = $('.flex-word');
-  var title = $('.specimen');
   var glyph = $('.glyph');
-  var speakers = $$('[data-lines]');
-  speakers.forEach(function (b) {
-    b.addEventListener('click', function () {
-      press(speakers, b);
-      var lines = b.dataset.lines.split('|');
-      title.querySelectorAll('span').forEach(function (line, i) { line.textContent = lines[i]; });
-      title.lang = glyph.lang = b.lang;
-      glyph.textContent = b.dataset.glyph;
-    });
+  var rest = glyph && glyph.textContent;
+  $$('[data-glyph]').forEach(function (link) {
+    function show() { glyph.textContent = link.dataset.glyph; }
+    function reset() { glyph.textContent = rest; }
+    link.addEventListener('pointerenter', show);
+    link.addEventListener('focus', show);
+    link.addEventListener('pointerleave', reset);
+    link.addEventListener('blur', reset);
   });
 
   // O peso da palavra segue o ponteiro
@@ -61,16 +40,17 @@
 
   // Copiar e-mail: se a área de transferência falhar, mostra o endereço
   var copy = $('#copy-email');
+  var original = copy && copy.querySelector('[data-label]').textContent;
   if (copy) copy.addEventListener('click', function () {
     var label = copy.querySelector('[data-label]');
     var email = copy.dataset.email;
     function done(text) {
       label.textContent = text;
-      setTimeout(function () { label.textContent = 'Copiar e-mail'; }, 4000);
+      setTimeout(function () { label.textContent = original; }, 4000);
     }
     if (!navigator.clipboard) return done(email);
     navigator.clipboard.writeText(email).then(
-      function () { done('E-mail copiado'); },
+      function () { done(copy.dataset.copied); },
       function () { done(email); }
     );
   });

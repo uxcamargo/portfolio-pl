@@ -46,6 +46,7 @@ Diferenciais: LLMs e design com IA; conteúdo e experiência; múltiplos idiomas
 - `assets/curriculo-felipe-camargo.pdf`
 - Case Unilever "Consumer Engagement Centre" (PDF em inglês): transformação do atendimento com chatbots no WhatsApp para mais de 20 marcas; antes, só atendimento humano. Bot Framework Composer e CLU, integrações com Sprinklr e Salesforce, curadoria e análise quali/quanti. 18 chatbots, 83% de retenção, 99% de acurácia, +100 mil mensagens/mês, +12 mil usuários únicos/mês. Capturas de tela do WhatsApp (Rexona, Ben & Jerry's).
 - Programa da Unilever executado no Brasil e no México.
+- Através da Unilever, já atuou no Brasil, México, Portugal, Espanha e Filipinas (os currículos citam os 5 países; confirmado pelo usuário).
 - Números gerais: 20+ marcas globais impactadas, 20+ produtos em produção (não só conversacionais), 30M+ usuários no mundo, 15 anos em tecnologia e produto.
 - Projetos para META, Amazon, Unilever, LATAM Airlines, Itaú, Stone e Cimed.
 - Idiomas: português, inglês e espanhol fluentes; alemão básico (trabalhou um período na Áustria).
