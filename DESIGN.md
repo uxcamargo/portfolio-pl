@@ -245,3 +245,11 @@ The headline, a large sample glyph and a list of languages work as one tester. C
 
 <!-- Idiomas: pt na raiz; en/ e es/ sao copias traduzidas. Ao mudar texto ou estrutura, atualize as tres. -->
 <!-- O bloco verde do hero usa links para as versoes do site; mesma funcao do seletor do topo. -->
+
+## Navegação e estados (dezembro de 2026)
+
+- Cabeçalho fixo no topo. Abaixo de 700 px ele some ao descer e volta ao subir; o menu fica numa segunda linha, com toques de 44 px.
+- O menu e o índice dos cases marcam a seção atual com sublinhado violeta grosso (`aria-current`), via `assets/site.js`.
+- Cases sem página usam `article.tile.is-soon`: a mesma arte, apagada. Para publicar um case, troque o `article` por `<a href>` e tire `is-soon`.
+- `404.html` na raiz serve os três idiomas: o idioma vem do endereço (`/en/`, `/es/`) e os caminhos são absolutos (`/portfolio-pm/...`). Só frase de efeito ("Essa conversa saiu do roteiro") e dois botões, sem bloco verde.
+- Bloco verde do hero: "Onde tenho projetos", mapa de traço suave (continentes em curva, tinta a 16%) com rotas tracejadas que saem do Brasil e correm devagar, pinos quadrados violeta que pulsam e bandeirinhas desenhadas em SVG no lugar das siglas. Apontar uma rota (ou o pino dela) a deixa violeta e apaga as outras. A lista de países não reage ao mouse e some no celular. Com movimento reduzido, nada anima. O mapa é gerado por script a partir de contornos simplificados; o seletor de idioma fica só no cabeçalho.

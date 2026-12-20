@@ -3,6 +3,48 @@
   var $$ = function (s) { return document.querySelectorAll(s); };
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Cabeçalho fixo: mede a altura para as âncoras e, no celular, some ao descer
+  var head = $('.top');
+  var narrow = window.matchMedia('(max-width: 699px)');
+  var lastY = window.scrollY;
+  function measure() { document.documentElement.style.setProperty('--head', head.offsetHeight + 'px'); }
+  if (head) {
+    measure();
+    window.addEventListener('resize', measure);
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      if (!narrow.matches || y < head.offsetHeight) head.classList.remove('is-hidden');
+      else if (y > lastY + 6) head.classList.add('is-hidden');
+      else if (y < lastY - 6) head.classList.remove('is-hidden');
+      lastY = y;
+    }, { passive: true });
+    head.addEventListener('focusin', function () { head.classList.remove('is-hidden'); });
+  }
+
+  // Menu e índice marcam a seção em que a pessoa está
+  $$('.top nav, .toc').forEach(function (nav) {
+    var links = [].slice.call(nav.querySelectorAll('a'));
+    var base = links.filter(function (a) { return a.hasAttribute('aria-current'); })[0];
+    var spots = links.map(function (a) {
+      var hash = a.getAttribute('href').split('#')[1];
+      var path = a.getAttribute('href').split('#')[0];
+      var here = !path || location.pathname.split('/').pop() === path || (path === 'index.html' && /\/$/.test(location.pathname));
+      return { a: a, el: hash && here ? document.getElementById(hash) : null };
+    }).filter(function (s) { return s.el; });
+    if (!spots.length) return;
+    function spy() {
+      var line = (head ? head.offsetHeight : 0) + window.innerHeight * 0.3;
+      var current = null;
+      spots.forEach(function (s) { if (s.el.getBoundingClientRect().top <= line) current = s.a; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = spots[spots.length - 1].a;
+      if (!current) current = base;
+      links.forEach(function (a) { if (a === current) a.setAttribute('aria-current', a === base ? 'true' : 'location'); else a.removeAttribute('aria-current'); });
+    }
+    window.addEventListener('scroll', spy, { passive: true });
+    window.addEventListener('resize', spy);
+    spy();
+  });
+
   // Voltar ao topo
   var toTop = $('.to-top');
   function showTop() { toTop.hidden = window.scrollY < window.innerHeight; }
@@ -11,22 +53,10 @@
     showTop();
   }
 
-  // Espécime: ao apontar um idioma, o bloco verde mostra letras dele
   var word = $('.flex-word');
-  var glyph = $('.glyph');
-  var rest = glyph && glyph.textContent;
-  $$('[data-glyph]').forEach(function (link) {
-    function show() { glyph.textContent = link.dataset.glyph; }
-    function reset() { glyph.textContent = rest; }
-    link.addEventListener('pointerenter', show);
-    link.addEventListener('focus', show);
-    link.addEventListener('pointerleave', reset);
-    link.addEventListener('blur', reset);
-  });
-
   // O peso da palavra segue o ponteiro
   var hero = $('.hero');
-  if (hero && !still) {
+  if (hero && word && !still) {
     hero.addEventListener('pointermove', function (e) {
       if (e.pointerType === 'touch') return;
       var box = hero.getBoundingClientRect();
@@ -34,7 +64,6 @@
       var weight = Math.round(200 + x * 600);
       word.style.setProperty('--wght', weight);
       word.style.setProperty('--wdth', Math.round(75 + x * 25) + '%');
-      glyph.style.fontWeight = 1000 - weight;
     });
   }
 
