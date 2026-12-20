@@ -128,10 +128,11 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 .tile-cimed:focus-visible { outline-color: var(--green); outline-offset: -8px; }
 .tile-cimed .figures { flex-direction: column; }
 .tile-cimed .figures b { font-weight: 300; }
-.tile-rio { background: var(--green); }
-.tile-rio .mark span { display: block; font-weight: 200; font-stretch: 75%; }
-.tile-rio .mark span + span { font-weight: 500; font-stretch: 87%; }
-.tile-rio .mark span + span + span { font-weight: 800; font-stretch: 100%; }
+.tile-rio { background: var(--green); color: var(--ink); text-decoration: none; }
+.tile-rio .figures { flex-direction: column; }
+.tile-rio .figures b { font-weight: 500; font-stretch: 87%; }
+.tile-rio:hover .tag { background: var(--ink); color: var(--green); }
+.tile-rio:focus-visible { outline-color: var(--ink); outline-offset: -8px; }
 .tile-latam .mark { color: var(--violet); }
 /* Cases ainda sem página: a mesma arte, apagada. Ao publicar o case, troque <article> por <a href> e tire is-soon. */
 .tile.is-soon { border-color: rgb(11 11 12 / .3); }
@@ -180,6 +181,12 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 .results { display: flex; flex-wrap: wrap; border-bottom: 2px solid var(--ink); }
 .results li { flex: 1 1 190px; padding: 32px var(--pad); border-top: 2px solid var(--ink); font-size: 1rem; }
 .results b { display: block; font-size: clamp(3.25rem, 6vw, 5rem); line-height: 1; letter-spacing: -.035em; font-weight: 800; font-variant-numeric: tabular-nums; }
+.results b, .tile-rio .figures b { white-space: nowrap; }
+.figures b sup { font-size: .42em; line-height: 0; vertical-align: .75em; font-weight: inherit; margin-left: .04em; }
+.results b small, .figures b small { font-size: .42em; letter-spacing: 0; font-weight: 700; margin-inline: .08em; }
+.tile-cimed .figures, .tile-rio .figures { gap: 16px; }
+.tile-cimed .figures b, .tile-rio .figures b { font-size: clamp(3.5rem, 5.2vw, 4.75rem); white-space: nowrap; }
+.results:has(li:nth-child(5)) b { font-size: clamp(3.25rem, 4.8vw, 4.5rem); }
 .chapter { display: grid; gap: 24px 56px; }
 @media (min-width: 900px) { .chapter { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
 .chapter h2 { font-size: clamp(2.25rem, 4vw, 3.5rem); }
@@ -206,6 +213,30 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 .toc a::before { content: counter(toc, decimal-leading-zero); color: var(--violet); font-weight: 300; font-stretch: 75%; }
 .toc a:hover { text-decoration: underline; }
 .toc a[aria-current] { text-decoration: underline; text-decoration-color: var(--violet); text-decoration-thickness: 3px; }
+
+/* Tela dentro do texto (case Rio) */
+.shot-inline { margin-top: 32px; display: grid; gap: 12px; justify-items: start; }
+.shot-inline img { width: min(100%, 300px); height: auto; border: 2px solid var(--ink); }
+.shot-inline figcaption { font-size: 1rem; max-width: 34em; }
+
+/* Exemplo de documento (case Rio) */
+.doc-sample { margin-top: 56px; max-width: 980px; display: flex; flex-direction: column; gap: 12px; }
+.doc-row { display: grid; gap: 8px 32px; align-items: center; padding: 20px 24px; border: 2px solid var(--ink); background: #fff; }
+@media (min-width: 800px) { .doc-row { grid-template-columns: minmax(0, 1fr) 11rem; } }
+.doc-row p { font-size: 1.0625rem; }
+.doc-code { font-family: ui-monospace, Consolas, monospace; font-size: 1rem !important; color: var(--violet); }
+.doc-label { font-weight: 800; }
+.doc-sample figcaption, .compare figcaption { font-size: 1rem; }
+
+/* Antes e depois em barras (case Rio) */
+.compare { margin-top: 56px; max-width: 880px; display: flex; flex-direction: column; gap: 16px; }
+.bar { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) 5.5rem; align-items: center; gap: 8px 16px; font-weight: 700; }
+.bar b { font-size: 2rem; letter-spacing: -.03em; font-variant-numeric: tabular-nums; text-align: right; }
+.bar-track { height: 32px; border: 2px solid var(--ink); }
+.bar-fill { display: block; height: 100%; width: var(--v); background: var(--ink); }
+.bar-after .bar-fill { background: var(--violet); }
+.bar-after b { color: var(--violet); }
+@media (max-width: 600px) { .bar { grid-template-columns: minmax(0, 1fr) auto; } .bar > span:first-child { grid-column: 1 / -1; } }
 
 /* Gráfico de resultado */
 .chart { margin-top: 56px; display: flex; flex-direction: column; gap: 16px; max-width: 880px; }
