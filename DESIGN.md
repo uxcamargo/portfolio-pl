@@ -136,7 +136,7 @@ The build refuses the split hero with a generic card grid. Where two columns or 
 Four flat colors plus pure white for type and rules on violet.
 
 ### Primary
-- **Specimen Violet** (#5B2BE0): the featured case tile, case hero, proof block, logo mark, selected site language, the flexing word in the headline, default focus ring, text caret and the solid button hover.
+- **Specimen Violet** (#5B2BE0): the featured case tile, case hero,  logo mark, selected site language, the flexing word in the headline, default focus ring, text caret and the solid button hover.
 
 ### Secondary
 - **Specimen Green** (#00A676): the language tester block, the screenshot band on the case page, one tile, one flow step, text selection, and the primary action and focus ring on ink. Type on it is always ink.
@@ -242,3 +242,6 @@ The headline, a large sample glyph and a list of languages work as one tester. C
 - **Don't** put white text on green.
 - **Don't** fall back to a split hero with a grid of identical cards.
 - **Don't** invent figures or case claims to fill a specimen (PRODUCT.md).
+
+<!-- Idiomas: pt na raiz; en/ e es/ sao copias traduzidas. Ao mudar texto ou estrutura, atualize as tres. -->
+<!-- O bloco verde do hero usa links para as versoes do site; mesma funcao do seletor do topo. -->

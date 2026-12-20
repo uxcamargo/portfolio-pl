@@ -10,6 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;display=swap" rel="stylesheet">
   <link href="assets/style.css" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%235B2BE0'/%3E%3Cpath d='M7 26V7h8M7 16h6' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3Cpath d='M27 14a5.5 6.5 0 1 0 0 9' fill='none' stroke='%23fff' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="alternate" hreflang="pt-BR" href="index.html">
+  <link rel="alternate" hreflang="es" href="es/index.html">
+  <link rel="alternate" hreflang="en" href="en/index.html">
 </head>
 <body>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -22,11 +25,10 @@
       <a href="#contato">Contato</a>
     </nav>
     <div class="langs" role="group" aria-label="Idioma do site">
-      <button type="button" data-site-lang="pt" aria-pressed="true">PT</button>
-      <button type="button" data-site-lang="es" aria-pressed="false">ES <small>em breve</small></button>
-      <button type="button" data-site-lang="en" aria-pressed="false">EN <small>em breve</small></button>
+      <a href="index.html" lang="pt-BR" hreflang="pt-BR" aria-current="true">PT</a>
+      <a href="en/index.html" lang="en" hreflang="en">EN</a>
+      <a href="es/index.html" lang="es" hreflang="es">ES</a>
     </div>
-    <p class="lang-status" role="status"></p>
   </header>
 
   <main id="conteudo">
@@ -50,18 +52,13 @@
       <div class="side">
         <div class="tester">
           <div class="glyph" aria-hidden="true">Aa</div>
-          <p id="tester-hint">Toque num idioma para trocar o título.</p>
+          <p id="tester-hint">Leia o site em outro idioma.</p>
           <ul aria-labelledby="tester-hint">
-            <li><button type="button" lang="pt-BR" data-lines="Produto|conversa|e IA" data-glyph="Ãç" aria-pressed="true">Português <small lang="pt-BR">nativo</small></button></li>
-            <li><button type="button" lang="en" data-lines="Product|conversation|and AI" data-glyph="Wk" aria-pressed="false">English <small lang="pt-BR">fluente</small></button></li>
-            <li><button type="button" lang="es" data-lines="Producto|conversación|e IA" data-glyph="Ñ¿" aria-pressed="false">Español <small lang="pt-BR">fluente</small></button></li>
+            <li><a href="index.html" lang="pt-BR" hreflang="pt-BR" data-glyph="Ãç" aria-current="true">Português <small lang="pt-BR">nativo</small></a></li>
+            <li><a href="en/index.html" lang="en" hreflang="en" data-glyph="Wk">English <small lang="pt-BR">fluente</small></a></li>
+            <li><a href="es/index.html" lang="es" hreflang="es" data-glyph="Ñ¿">Español <small lang="pt-BR">fluente</small></a></li>
           </ul>
         </div>
-        <a class="proof" href="case-unilever.html">
-          <span class="proof-title">Chatbots da Unilever no Brasil e no México</span>
-          <span class="proof-nums"><span><b>83%</b> retenção</span><span><b>99%</b> acurácia</span></span>
-          <span class="proof-more">Ler o case</span>
-        </a>
       </div>
     </section>
 
@@ -72,17 +69,17 @@
     <section id="trabalho" class="section pad">
       <div class="soon-head">
         <h2>Cases</h2>
-        <p>Cimed, Rio e LATAM ainda estou escrevendo. Na entrevista, já conto qualquer um deles.</p>
+        <p>Rio e LATAM ainda estou escrevendo. Na entrevista, já conto qualquer um deles.</p>
       </div>
       <div class="tiles">
         <a class="tile tile-unilever" href="case-unilever.html">
-          <div class="mark"><span><b>+100k</b> mensagens por mês</span><span><b>+12k</b> usuários únicos por mês</span></div>
+          <div class="mark figures"><span><b>+100k</b> mensagens por mês</span><span><b>+12k</b> usuários únicos por mês</span></div>
           <footer><h3>Unilever</h3><p>Automação do atendimento no WhatsApp, com chatbots para mais de 20 marcas no Brasil e no México.</p><span class="tag">Ler o case</span></footer>
         </a>
-        <article class="tile tile-cimed">
-          <div class="mark" aria-hidden="true">R$</div>
-          <footer><h3>Cimed</h3><p>IA conversacional na cobrança.</p><span class="soon">Disponível em breve</span></footer>
-        </article>
+        <a class="tile tile-cimed" href="case-cimed.html">
+          <div class="mark figures"><span><b>49 s</b> por atendimento, antes 7 min</span><span><b>−88%</b> no tempo de atendimento</span></div>
+          <footer><h3>Cimed</h3><p>IA conversacional na cobrança, premiada na Credinfar 2023.</p><span class="tag">Ler o case</span></footer>
+        </a>
         <article class="tile tile-rio">
           <div class="mark" aria-hidden="true"><span>Rio</span><span>Rio</span><span>Rio</span></div>
           <footer><h3>Transporte do Rio</h3><p>Assistente virtual com LLM para o transporte público.</p><span class="soon">Disponível em breve</span></footer>
@@ -99,7 +96,7 @@
         <img class="portrait" src="assets/felipe-camargo.jpg" width="1100" height="1467" loading="lazy" alt="Felipe Camargo de gorro azul, óculos escuros redondos e jaqueta amarela, em frente ao Coliseu, em Roma">
         <div class="about-text">
           <h2>Conecto negócio, tecnologia e gente</h2>
-          <p>Hoje sou UX Product Lead na NTT DATA Europe &amp; LATAM, à frente do programa de chatbots da Unilever.</p>
+          <p>Hoje sou UX Product Lead na NTT DATA Europe &amp; LATAM, à frente do programa de chatbots da Unilever. Pela Unilever, já atuei no Brasil, no México, em Portugal, na Espanha e nas Filipinas.</p>
           <p>Também passei pelas palavras: como UX Writer, desenhei conversas como as respostas da Alexa em português.</p>
           <p>Trabalho em português, inglês e espanhol. Passei um período na Áustria e me viro em alemão. Curso pós-graduação em Gestão de Produtos Tecnológicos e sou certificado PSPO.</p>
         </div>
@@ -129,7 +126,7 @@
       <a class="mail" href="mailto:contact.camargo@gmail.com">contact.camargo@gmail.com</a>
       <div class="actions">
         <a class="btn btn-solid" href="https://www.linkedin.com/in/camargo-felipe" target="_blank" rel="noopener">Falar no LinkedIn</a>
-        <button type="button" id="copy-email" class="btn" data-email="contact.camargo@gmail.com" aria-live="polite"><span data-label>Copiar e-mail</span></button>
+        <button type="button" id="copy-email" class="btn" data-email="contact.camargo@gmail.com" data-copied="E-mail copiado" aria-live="polite"><span data-label>Copiar e-mail</span></button>
         <a class="btn" href="assets/curriculo-felipe-camargo.pdf" download>Baixar currículo</a>
       </div>
       <div class="sign"><span class="name"><span class="logo" aria-hidden="true"><i>f</i><b>c</b></span><span><i>Felipe</i> <b>Camargo</b></span></span><small>© 2026 · Sorocaba, SP</small></div>
