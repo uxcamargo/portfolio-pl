@@ -51,6 +51,13 @@
   if (toTop) {
     window.addEventListener('scroll', showTop, { passive: true });
     showTop();
+    // O alvo #topo fica dentro do cabeçalho fixo, então a âncora sozinha sobe só um pouco
+    toTop.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+      var first = document.querySelector('.top a');
+      if (first) first.focus({ preventScroll: true });
+    });
   }
 
   var word = $('.flex-word');
