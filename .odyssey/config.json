@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "consolas",
+        "createdAt": "2026-12-21T13:12:03.145Z",
+        "reason": "Claude: system monospace fallback used only to show the {{intents}} code sample in the Rio case"
+      }
+    ]
+  }
+}
