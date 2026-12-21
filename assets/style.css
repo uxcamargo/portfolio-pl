@@ -160,6 +160,13 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 .countries li { font-size: 1rem; line-height: 1.45; }
 .countries li b { font-weight: 800; }
 .countries li a { font-weight: 700; white-space: nowrap; }
+/* No computador o painel ocupa a altura do hero e nunca a estica: se faltar espaço, só a lista de países rola */
+@media (min-width: 1000px) {
+  .side { position: relative; }
+  .panel { position: absolute; inset: 0; }
+  .atlas { min-height: 0; }
+  .countries { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
+}
 /* Números em frase corrida */
 .sentence { font-size: clamp(2rem, 4.6vw, 4rem); line-height: 1.15; font-weight: 300; letter-spacing: -.025em; max-width: 24em; text-wrap: pretty; }
 .sentence b { font-weight: 800; font-variant-numeric: tabular-nums; }
