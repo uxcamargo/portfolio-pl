@@ -69,7 +69,8 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 
 /* Espécime de abertura */
 .hero { display: grid; border-bottom: 2px solid var(--ink); }
-@media (min-width: 1000px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(300px, 30%); } }
+/* Hero em proporção áurea: texto e foto na razão φ² : 1 (2,618 : 1) */
+@media (min-width: 1000px) { .hero { grid-template-columns: minmax(0, 2.618fr) minmax(300px, 1fr); } }
 .hero-main { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding-block: clamp(32px, 5vw, 64px); }
 .specimen { font-size: clamp(3.75rem, 16vw, 6rem); line-height: .9; font-weight: 800; letter-spacing: -.035em; }
 @media (min-width: 700px) { .specimen { font-size: clamp(5rem, min(10vw, 17vh), 11rem); } }
@@ -80,6 +81,8 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 
 .side { display: flex; flex-direction: column; }
 @media (max-width: 999px) { .side { border-top: 2px solid var(--ink); } }
+.hero-photo { display: block; width: 100%; height: auto; aspect-ratio: 1.618 / 1; object-fit: cover; object-position: 47% 22%; }
+@media (min-width: 1000px) { .hero-photo { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 47% 50%; } }
 /* Onde já atuei: mapa em pontos quadrados, países em violeta */
 .where { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 24px; background: var(--green); padding: clamp(20px, 2vw, 32px); }
 .where-label { font-size: 1rem; font-weight: 700; }
