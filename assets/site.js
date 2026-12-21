@@ -60,6 +60,80 @@
     });
   }
 
+  // Painel do hero: um número por vez e o atlas de projetos por país
+  var panel = $('.panel');
+  if (panel) {
+    var stats = [].slice.call(panel.querySelectorAll('.stat'));
+    var dots = [].slice.call(panel.querySelectorAll('.dot-btn'));
+    var list = panel.querySelector('.stats');
+    var numbers = panel.querySelector('.numbers');
+    var atlas = panel.querySelector('.atlas');
+    var pauseBtn = panel.querySelector('[data-pause]');
+    var openBtn = panel.querySelector('[data-atlas-open]');
+    var cur = 0;
+    [].forEach.call(panel.querySelectorAll('[data-js]'), function (el) { el.hidden = false; });
+    if (still) { pauseBtn.hidden = true; panel.classList.add('is-stopped'); }
+    atlas.hidden = true;
+
+    var show = function (i, announce) {
+      cur = (i + stats.length) % stats.length;
+      list.setAttribute('aria-live', announce ? 'polite' : 'off');
+      stats.forEach(function (s, k) { s.classList.toggle('is-on', k === cur); });
+      dots.forEach(function (d, k) {
+        if (k === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+        d.classList.toggle('is-past', k < cur);
+      });
+    };
+    // A barra de progresso do número atual dita o tempo: ao terminar, passa ao próximo
+    panel.addEventListener('animationend', function (e) {
+      if (e.animationName === 'dot-fill') show(cur + 1, false);
+    });
+    pauseBtn.addEventListener('click', function () {
+      var stopped = panel.classList.toggle('is-stopped');
+      pauseBtn.setAttribute('aria-label', stopped ? pauseBtn.dataset.lPlay : pauseBtn.dataset.lPause);
+    });
+    panel.querySelector('[data-next]').addEventListener('click', function () { show(cur + 1, true); });
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k, true); }); });
+    // Para de girar enquanto a pessoa lê ou navega pelo painel
+    numbers.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') panel.classList.add('is-held'); });
+    numbers.addEventListener('pointerleave', function () { panel.classList.remove('is-held'); });
+    numbers.addEventListener('focusin', function () { panel.classList.add('is-held'); });
+    numbers.addEventListener('focusout', function (e) { if (!numbers.contains(e.relatedTarget)) panel.classList.remove('is-held'); });
+
+    openBtn.addEventListener('click', function () {
+      numbers.hidden = true; atlas.hidden = false;
+      atlas.querySelector('.panel-title').focus();
+    });
+    panel.querySelector('[data-atlas-close]').addEventListener('click', function () {
+      atlas.hidden = true; numbers.hidden = false;
+      show(stats.length - 1, false);
+      openBtn.focus();
+    });
+
+    // País aberto na lista acende a rota no mapa; tocar na rota abre o país
+    var world = atlas.querySelector('.world');
+    var places = [].slice.call(atlas.querySelectorAll('details[data-c]'));
+    var mark = function (code) {
+      world.classList.toggle('has-sel', !!code && code !== 'br');
+      [].forEach.call(world.querySelectorAll('[data-c]'), function (g) { g.classList.toggle('is-sel', g.dataset.c === code); });
+    };
+    places.forEach(function (p) {
+      p.addEventListener('toggle', function () {
+        var open = places.filter(function (x) { return x.open; })[0];
+        mark(open ? open.dataset.c : null);
+      });
+    });
+    world.addEventListener('click', function (e) {
+      var g = e.target.closest('[data-c]');
+      if (!g) return;
+      var p = atlas.querySelector('details[data-c="' + g.dataset.c + '"]');
+      p.open = true;
+      p.querySelector('summary').focus({ preventScroll: true });
+      p.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+    });
+    mark('br');
+  }
+
   var word = $('.flex-word');
   // O peso da palavra segue o ponteiro
   var hero = $('.hero');
