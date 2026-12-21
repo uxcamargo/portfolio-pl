@@ -121,6 +121,7 @@
       p.addEventListener('toggle', function () {
         var open = places.filter(function (x) { return x.open; })[0];
         mark(open ? open.dataset.c : null);
+        if (p.open) p.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
       });
     });
     world.addEventListener('click', function (e) {
@@ -131,7 +132,6 @@
       p.querySelector('summary').focus({ preventScroll: true });
       p.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
     });
-    mark('br');
   }
 
   var word = $('.flex-word');
