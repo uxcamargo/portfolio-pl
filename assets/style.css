@@ -58,6 +58,8 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 .btn-solid:hover { background: var(--violet); border-color: var(--violet); color: #fff; }
 .btn svg { width: 20px; height: 20px; flex: none; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+/* Texto só para leitor de tela */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* Voltar ao topo: aparece depois da primeira tela */
 .to-top { position: fixed; right: 16px; bottom: 16px; z-index: 5; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: var(--proof); color: var(--ink); border: 2px solid var(--ink); }
@@ -270,7 +272,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
   .top { gap: 0 12px; }
   .langs { gap: 0; }
   .hero-main { gap: 28px; padding-block: 28px; }
-  .sentence { font-size: 1.75rem; }
+  .sentence { font-size: 1.75rem; line-height: 1.28; }
   /* Bloco verde compacto, para os cases chegarem antes */
   .where { gap: 16px; }
   .where-count { font-size: 3rem; }
