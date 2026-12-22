@@ -163,15 +163,18 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 /* Sobre */
 .about { display: grid; gap: 56px; }
 .portrait { width: 100%; max-width: 560px; height: auto; justify-self: center; object-fit: cover; border: 2px solid var(--ink); }
-@media (min-width: 1000px) { .about { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } .portrait { grid-row: span 2; max-width: none; height: 0; min-height: 100%; } }
+@media (min-width: 1000px) { .about { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } .portrait { grid-row: span 2; max-width: none; align-self: start; position: sticky; top: 96px; } }
 .about-text { display: flex; flex-direction: column; gap: 20px; }
 .about-text h2 { margin-bottom: 12px; }
 .about-text p { font-size: 1.3125rem; line-height: 1.5; }
 .brands { align-self: end; border-top: 2px solid var(--ink); }
-.brands li { border-bottom: 2px solid var(--ink); padding: 6px 0; font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.1; letter-spacing: -.025em; }
-.brands li:nth-child(3n+1) { font-weight: 800; }
-.brands li:nth-child(3n+2) { font-weight: 200; font-stretch: 75%; }
-.brands li:nth-child(3n) { font-weight: 500; font-stretch: 87%; }
+.brands li { border-bottom: 2px solid var(--ink); padding: 10px 0 14px; display: flex; flex-direction: column; gap: 4px; }
+.brands b { font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.1; letter-spacing: -.025em; }
+.brands span { font-size: 1rem; line-height: 1.4; max-width: 38em; }
+@media (min-width: 600px) { .brands li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 24px; padding: 12px 0; } .brands b { font-size: clamp(1.75rem, 2.6vw, 2.5rem); } }
+.brands li:nth-child(3n+1) b { font-weight: 800; }
+.brands li:nth-child(3n+2) b { font-weight: 200; font-stretch: 75%; }
+.brands li:nth-child(3n) b { font-weight: 500; font-stretch: 87%; }
 
 .skills { margin-top: 72px; border-top: 2px solid var(--ink); }
 .skills > div { display: grid; gap: 8px 56px; align-items: center; padding: 24px 0; border-bottom: 2px solid var(--ink); }
