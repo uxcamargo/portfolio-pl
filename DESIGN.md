@@ -272,7 +272,7 @@ The headline, a large sample glyph and a list of languages work as one tester. C
 ## Hero e destaques (dezembro de 2026)
 
 - Hero: texto à esquerda e quadro amarelo à direita, na razão φ² : 1. No celular o quadro vem logo abaixo dos botões.
-- O quadro "Em números" mostra um número por vez: 15 anos, 20+ produtos, 30M+ usuários, 20+ marcas, 6 países. O número entra com o peso indo de 200 a 800 e a largura de 75% a 100%, igual à palavra violeta do título; a legenda sobe 8 px logo depois.
+- O quadro "Em números" mostra um número por vez: 15 anos, 20+ produtos, 30M+ usuários, 20+ marcas, 10 países. O número entra com o peso indo de 200 a 800 e a largura de 75% a 100%, igual à palavra violeta do título; a legenda sobe 8 px logo depois.
 - Barras de progresso embaixo marcam o tempo (4,5 s) e servem de navegação; botões de pausar e avançar no topo. O rodízio para com mouse ou foco no quadro e não roda com movimento reduzido. O leitor de tela só ouve a troca quando a pessoa pede.
 - Marca-texto amarelo (`<mark>`) no nome do hero e, no Sobre, em UX Product Lead, NTT DATA Europe & LATAM, UX Writer e no nome da pós.
 - Prévia de link (`assets/og-home-*.png`, 1200 × 630): título do hero à esquerda, quadro amarelo com 30M+ à direita. Ao mudar a imagem, troque o `?v=` no `og:image` para as redes buscarem de novo.
