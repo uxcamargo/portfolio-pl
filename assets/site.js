@@ -60,20 +60,17 @@
     });
   }
 
-  // Painel do hero: um número por vez e o atlas de projetos por país
+  // Painel do hero: um número por vez, com pausa, avanço e barras de progresso
   var panel = $('.panel');
   if (panel) {
     var stats = [].slice.call(panel.querySelectorAll('.stat'));
     var dots = [].slice.call(panel.querySelectorAll('.dot-btn'));
     var list = panel.querySelector('.stats');
     var numbers = panel.querySelector('.numbers');
-    var atlas = panel.querySelector('.atlas');
     var pauseBtn = panel.querySelector('[data-pause]');
-    var openBtn = panel.querySelector('[data-atlas-open]');
     var cur = 0;
     [].forEach.call(panel.querySelectorAll('[data-js]'), function (el) { el.hidden = false; });
     if (still) { pauseBtn.hidden = true; panel.classList.add('is-stopped'); }
-    if (atlas) atlas.hidden = true;
 
     var show = function (i, announce) {
       cur = (i + stats.length) % stats.length;
@@ -99,42 +96,6 @@
     numbers.addEventListener('pointerleave', function () { panel.classList.remove('is-held'); });
     numbers.addEventListener('focusin', function () { panel.classList.add('is-held'); });
     numbers.addEventListener('focusout', function (e) { if (!numbers.contains(e.relatedTarget)) panel.classList.remove('is-held'); });
-
-    // O atlas é opcional: só liga quando existe no painel
-    if (atlas && openBtn) {
-    openBtn.addEventListener('click', function () {
-      numbers.hidden = true; atlas.hidden = false;
-      atlas.querySelector('.panel-title').focus();
-    });
-    panel.querySelector('[data-atlas-close]').addEventListener('click', function () {
-      atlas.hidden = true; numbers.hidden = false;
-      show(stats.length - 1, false);
-      openBtn.focus();
-    });
-
-    // País aberto na lista acende a rota no mapa; tocar na rota abre o país
-    var world = atlas.querySelector('.world');
-    var places = [].slice.call(atlas.querySelectorAll('details[data-c]'));
-    var mark = function (code) {
-      world.classList.toggle('has-sel', !!code && code !== 'br');
-      [].forEach.call(world.querySelectorAll('[data-c]'), function (g) { g.classList.toggle('is-sel', g.dataset.c === code); });
-    };
-    places.forEach(function (p) {
-      p.addEventListener('toggle', function () {
-        var open = places.filter(function (x) { return x.open; })[0];
-        mark(open ? open.dataset.c : null);
-        if (p.open) p.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
-      });
-    });
-    world.addEventListener('click', function (e) {
-      var g = e.target.closest('[data-c]');
-      if (!g) return;
-      var p = atlas.querySelector('details[data-c="' + g.dataset.c + '"]');
-      p.open = true;
-      p.querySelector('summary').focus({ preventScroll: true });
-      p.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
-    });
-    }
   }
 
   var word = $('.flex-word');
