@@ -1,11 +1,12 @@
 ---
 name: Felipe Camargo Portfolio
-description: A multilingual type specimen in proof white, ink, violet and green.
+description: A multilingual type specimen in proof white, ink, violet, green and yellow.
 colors:
   proof: "#F7F7F5"
   ink: "#0B0B0C"
   violet: "#5B2BE0"
   green: "#00A676"
+  yellow: "#FFD000"
   white: "#FFFFFF"
 typography:
   display:
@@ -26,12 +27,12 @@ typography:
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: "-0.025em"
-  sentence:
+  hero-numeral:
     fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 4.6vw, 4rem)"
-    fontWeight: 300
-    lineHeight: 1.15
-    letterSpacing: "-0.025em"
+    fontSize: "clamp(4.5rem, 40cqi, 12rem)"
+    fontWeight: 800
+    lineHeight: 0.85
+    letterSpacing: "-0.04em"
   numeral:
     fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
     fontSize: "clamp(3rem, 7vw, 6rem)"
@@ -105,6 +106,16 @@ components:
   tag:
     rounded: "{rounded.none}"
     padding: "4px 12px"
+  hero-panel:
+    backgroundColor: "{colors.yellow}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "clamp(20px, 2vw, 32px)"
+  highlight:
+    backgroundColor: "{colors.yellow}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "0 0.12em"
   logo-mark:
     backgroundColor: "{colors.violet}"
     textColor: "{colors.white}"
@@ -118,7 +129,7 @@ components:
 
 **Creative North Star: "The Multilingual Type Specimen"**
 
-The portfolio presents a person the way a foundry presents a type family: one variable face shown at many weights, widths and languages, on proof paper. Words and numbers are the imagery. Flat blocks of violet, green and ink divide the page, and 2px rules organize what sits on proof white.
+The portfolio presents a person the way a foundry presents a type family: one variable face shown at many weights, widths and languages, on proof paper. Words and numbers are the imagery. Flat blocks of violet, green, yellow and ink divide the page, and 2px rules organize what sits on proof white.
 
 Density alternates. Oversized words and figures give a fast reading for screening, and short ruled lists carry the detail for a technical reader. Product screenshots appear as plain, ink-bordered evidence.
 
@@ -133,13 +144,16 @@ The build refuses the split hero with a generic card grid. Where two columns or 
 
 ## Colors
 
-Four flat colors plus pure white for type and rules on violet.
+Five flat colors plus pure white for type and rules on violet.
 
 ### Primary
 - **Specimen Violet** (#5B2BE0): the featured case tile, case hero,  logo mark, selected site language, the flexing word in the headline, default focus ring, text caret and the solid button hover.
 
 ### Secondary
 - **Specimen Green** (#00A676): the language tester block, the screenshot band on the case page, one tile, one flow step, text selection, and the primary action and focus ring on ink. Type on it is always ink.
+
+### Accent
+- **Marker Yellow** (#FFD000): the hero numbers panel, the highlighter behind key words (the name in the hero; role, employer, UX Writer and the postgraduate course in About) and the right half of the link preview. Type on it is always ink. Violet is its opposite on the color wheel, so it stays an accent: one block and a few highlights per page.
 
 ### Neutral
 - **Proof White** (#F7F7F5): page background and type on ink.
@@ -149,7 +163,9 @@ Four flat colors plus pure white for type and rules on violet.
 ### Named Rules
 **The Flat Block Rule.** Color arrives as a solid field. No gradients, tints or washes as surfaces; the only translucency in use as a state is a 12% ink hover on the green tester rows.
 
-**The Paired Ink Rule.** Violet carries white. Green and proof carry ink. Ink carries proof.
+**The Paired Ink Rule.** Violet carries white. Green, yellow and proof carry ink. Ink carries proof.
+
+**The Highlighter Rule.** Yellow behind text marks only names and titles a recruiter scans for. Never yellow text, and never on body paragraphs.
 
 ## Typography
 
@@ -162,7 +178,7 @@ Four flat colors plus pure white for type and rules on violet.
 - **Display** (800, `typography.display`; below 700px `clamp(3.75rem, 16vw, 6rem)`; 0.9): the opening specimen headline. The case page title uses 800 at `clamp(3rem, 8vw, 6rem)`, 0.94.
 - **Headline** (800, 0.98): section headings. Headings inside case chapters step down to about `clamp(2.25rem, 4vw, 3.5rem)`.
 - **Title** (700, 1.1): tile and flow-step headings.
-- **Sentence** (300 with 800 bold runs, 1.15, max 24em): figures written into one running sentence.
+- **Hero numeral** (800, 0.85, `typography.hero-numeral`): the rotating figure in the yellow panel. It scales with the panel width (container units), so the widest figure, 30M+, nearly fills the line.
 - **Numeral** (800, tabular): result figures; sizes range from 3rem to 6rem by block.
 - **Lead** (400, 1.4, 38-46ch): hero and case introductions.
 - **Body** (400, 1.55, max 65ch): running text.
@@ -177,7 +193,7 @@ Four flat colors plus pure white for type and rules on violet.
 
 Full-width stacked bands with no centered container. Side padding is `spacing.page` and vertical band padding is `spacing.section`. Reading width is held by `ch` and `em` limits on the text itself.
 
-Columns are asymmetric and collapse to one: the hero is fluid plus a 30% rail (minimum 300px) from 1000px; About is 1.2fr / 1fr from 1000px; chapters are 2fr / 3fr and skill rows 3fr / 2fr from 900px; the three-step flow becomes three columns at 900px. Case tiles use 1, 2 (from 700px) or 3 (from 1000px) columns with a 16px gap; the featured Unilever tile spans the row, and the last tile also spans it in the 2-column layout; facts use auto-fit at 220px; result figures wrap from a 190px basis.
+Columns are asymmetric and collapse to one: the hero splits text and the yellow panel at φ² : 1 (2.618fr / 1fr, panel at least 300px) from 1000px, and the panel never stretches the hero; About is 1.2fr / 1fr from 1000px; chapters are 2fr / 3fr and skill rows 3fr / 2fr from 900px; the three-step flow becomes three columns at 900px. Case tiles use 1, 2 (from 700px) or 3 (from 1000px) columns with a 16px gap; the featured Unilever tile spans the row, and the last tile also spans it in the 2-column layout; facts use auto-fit at 220px; result figures wrap from a 190px basis.
 
 The header is one wrapping row of wordmark, navigation and language selector over a 2px rule.
 
@@ -232,24 +248,31 @@ The headline, a large sample glyph and a list of languages work as one tester. C
 - **Do** use flat color fields and 2px rules to separate content.
 - **Do** keep corners square.
 - **Do** set real figures large, heavy and in tabular numerals.
-- **Do** switch the focus ring color with the block: violet on proof, ink on green, white on violet, green on ink.
+- **Do** switch the focus ring color with the block: violet on proof, ink on green and yellow, white on violet, green on ink.
 - **Do** mark `lang` on any text in another language.
 - **Do** honor `prefers-reduced-motion`.
 
 ### Don't:
 - **Don't** add shadows, rounded corners or gradients.
-- **Don't** introduce a second typeface or a fifth brand color.
-- **Don't** put white text on green.
+- **Don't** introduce a second typeface or a sixth brand color.
+- **Don't** put white text on green or yellow, or yellow text on proof.
 - **Don't** fall back to a split hero with a grid of identical cards.
 - **Don't** invent figures or case claims to fill a specimen (PRODUCT.md).
 
 <!-- Idiomas: pt na raiz; en/ e es/ sao copias traduzidas. Ao mudar texto ou estrutura, atualize as tres. -->
-<!-- O bloco verde do hero usa links para as versoes do site; mesma funcao do seletor do topo. -->
 
 ## Navegação e estados (dezembro de 2026)
 
 - Cabeçalho fixo no topo. Abaixo de 700 px ele some ao descer e volta ao subir; o menu fica numa segunda linha, com toques de 44 px.
 - O menu e o índice dos cases marcam a seção atual com sublinhado violeta grosso (`aria-current`), via `assets/site.js`.
 - Cases sem página usam `article.tile.is-soon`: a mesma arte, apagada. Para publicar um case, troque o `article` por `<a href>` e tire `is-soon`.
+- Case Psyalive Conexa (dezembro de 2026) entrou no lugar do card da LATAM: fundo claro com números violeta finos (`.tile-conexa`). O case usa `.flow-4` (quatro fases com etapas), `.compare-words` (barras com números maiores) e `.shot-wide` (imagem em largura cheia).
 - `404.html` na raiz serve os três idiomas: o idioma vem do endereço (`/en/`, `/es/`) e os caminhos são absolutos (`/portfolio-pl/...`). Só frase de efeito ("Essa conversa saiu do roteiro") e dois botões, sem bloco verde.
-- Bloco verde do hero: painel "Em números". Um número por vez (15 anos, 20+ produtos, 30M+ usuários, 20+ marcas, 6 países), que entra com o peso da fonte indo de 200 a 800. Barras de progresso embaixo servem de navegação e marcam o tempo (4,5 s); botões de pausar e avançar no topo. O rodízio para com mouse ou foco dentro do painel e não roda com movimento reduzido. No "6 países", o botão "Ver projetos por país" troca o painel pelo atlas: o mapa de rotas mais uma lista de países em details exclusivos; o país aberto acende a rota em violeta e apaga as outras, e tocar na rota abre o país. O atlas abre com todos os países fechados. No computador (1000 px ou mais) o painel ocupa exatamente a altura do hero: se um país aberto não couber, só a lista de países rola. Sem JavaScript, os números e o atlas aparecem em lista.
+
+## Hero e destaques (dezembro de 2026)
+
+- Hero: texto à esquerda e quadro amarelo à direita, na razão φ² : 1. No celular o quadro vem logo abaixo dos botões.
+- O quadro "Em números" mostra um número por vez: 15 anos, 20+ produtos, 30M+ usuários, 20+ marcas, 6 países. O número entra com o peso indo de 200 a 800 e a largura de 75% a 100%, igual à palavra violeta do título; a legenda sobe 8 px logo depois.
+- Barras de progresso embaixo marcam o tempo (4,5 s) e servem de navegação; botões de pausar e avançar no topo. O rodízio para com mouse ou foco no quadro e não roda com movimento reduzido. O leitor de tela só ouve a troca quando a pessoa pede.
+- Marca-texto amarelo (`<mark>`) no nome do hero e, no Sobre, em UX Product Lead, NTT DATA Europe & LATAM, UX Writer e no nome da pós.
+- Prévia de link (`assets/og-home-*.png`, 1200 × 630): título do hero à esquerda, quadro amarelo com 30M+ à direita. Ao mudar a imagem, troque o `?v=` no `og:image` para as redes buscarem de novo.

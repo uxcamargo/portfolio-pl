@@ -84,44 +84,14 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 
 .side { display: flex; flex-direction: column; }
 @media (max-width: 999px) { .side { border-top: 2px solid var(--ink); } }
-.hero-photo { display: block; width: 100%; height: auto; aspect-ratio: 1.618 / 1; object-fit: cover; object-position: 47% 22%; }
-@media (min-width: 1000px) { .hero-photo { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 47% 50%; } }
-/* Onde já atuei: mapa em pontos quadrados, países em violeta */
-.where { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 24px; background: var(--green); padding: clamp(20px, 2vw, 32px); }
-.where-label { font-size: 1rem; font-weight: 700; }
-.where-count { font-size: clamp(3.5rem, 6vw, 6rem); line-height: .95; font-weight: 200; font-stretch: 75%; letter-spacing: -.03em; }
-.where-count b { font-weight: 800; font-stretch: 100%; }
-/* Mapa: continentes em curva, rotas tracejadas saindo do Brasil, pinos quadrados e bandeirinhas */
-.world { display: block; width: calc(100% + 2 * clamp(20px, 2vw, 32px)); margin-inline: calc(-1 * clamp(20px, 2vw, 32px)); height: auto; overflow: hidden; }
-.world .land { fill: var(--ink); fill-opacity: .16; stroke: var(--ink); stroke-opacity: .28; stroke-width: .5; stroke-linejoin: round; }
-.route { transition: opacity .25s var(--ease); }
-.route .arc { fill: none; stroke: var(--ink); stroke-width: .7; stroke-linecap: round; stroke-dasharray: 1.6 1.6; animation: arc-in .8s var(--ease) both, arc-flow 2.4s linear infinite; animation-delay: calc(.3s + var(--i) * .15s), 0s; transition: stroke .25s var(--ease), stroke-width .25s var(--ease); }
-.route .arc-hit { fill: none; stroke: transparent; stroke-width: 5; pointer-events: stroke; }
-/* Ao apontar uma rota (ou o pino dela), ela ganha destaque e as outras se apagam */
-.world:has(.route:hover) .route:not(:hover) { opacity: .25; }
-.route:hover .arc { stroke: var(--violet); stroke-width: 1.2; }
-.pin { animation: pin-in .5s var(--ease) both; animation-delay: calc(1s + var(--i) * .15s); transform-box: fill-box; transform-origin: center; }
-.pin .dot { fill: var(--violet); stroke: var(--proof); stroke-width: .6; }
-.pin .pulse { fill: none; stroke: var(--violet); stroke-width: .6; transform-box: fill-box; transform-origin: center; animation: pin-pulse 3s ease-out infinite; animation-delay: calc(1.6s + var(--i) * .5s); opacity: 0; }
-.flag-edge { fill: none; stroke: var(--ink); stroke-width: .4; }
-@keyframes arc-in { from { opacity: 0; } }
-@keyframes arc-flow { to { stroke-dashoffset: -6.4; } }
-@keyframes pin-in { from { opacity: 0; transform: scale(.2); } }
-@keyframes pin-pulse { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(3.2); } }
-.where-list { border-top: 2px solid var(--ink); }
-.where-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-bottom: 2px solid var(--ink); font-size: 1.0625rem; font-weight: 700; }
-.where-list small { font-size: .8125rem; font-weight: 400; }
 
-/* Painel do hero: números de impacto e atlas de projetos */
+/* Painel do hero: números de impacto em rodízio, no quadro amarelo */
 .panel { container-type: inline-size; display: flex; flex: 1; flex-direction: column; gap: 24px; background: var(--yellow); color: var(--ink); padding: clamp(20px, 2vw, 32px); }
 .panel :focus-visible { outline-color: var(--ink); }
-.numbers, .atlas { display: flex; flex: 1; flex-direction: column; gap: 24px; }
-.atlas { gap: 12px; }
-.js .numbers ~ .atlas { flex: 1; }
+.numbers { display: flex; flex: 1; flex-direction: column; gap: 24px; }
 .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
 .panel-title { font-size: 1rem; line-height: 1.2; font-weight: 700; letter-spacing: 0; }
-.atlas .panel-head { flex-wrap: wrap; gap: 0 16px; }
-.panel-title, .back-btn { white-space: nowrap; }
+.panel-title { white-space: nowrap; }
 .panel-title:focus { outline: none; }
 .ctrl { display: flex; gap: 8px; }
 .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; transition: background-color .15s var(--ease), color .15s var(--ease); }
@@ -141,8 +111,6 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 @keyframes stat-in { from { font-weight: 200; font-stretch: 75%; } }
 @keyframes stat-t-in { from { opacity: 0; transform: translateY(8px); } }
 .stat-t { font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.3; font-weight: 700; max-width: 16em; }
-.stat .btn { margin-top: 8px; }
-.stat .btn:hover { color: var(--green); }
 .dots { display: flex; gap: 6px; }
 .dot-btn { display: flex; flex: 1; align-items: center; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
 .dot-btn span { position: relative; display: block; width: 100%; height: 4px; overflow: hidden; background: rgb(11 11 12 / .25); }
@@ -151,41 +119,17 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 .dot-btn[aria-current] span::after { content: ""; position: absolute; inset: 0; background: var(--ink); transform-origin: left; animation: dot-fill 4.5s linear both; }
 .panel.is-held .dot-btn[aria-current] span::after, .panel.is-stopped .dot-btn[aria-current] span::after { animation-play-state: paused; }
 @keyframes dot-fill { from { transform: scaleX(0); } }
-.back-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 700 1rem/1 var(--face); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; cursor: pointer; }
-.atlas .world { cursor: default; }
-.atlas .route, .atlas .pin-home { cursor: pointer; }
-.world.has-sel .route:not(.is-sel) { opacity: .25; }
-.route.is-sel .arc { stroke: var(--violet); stroke-width: 1.2; }
-.pin-home.is-sel .dot { fill: var(--ink); }
-.countries { border-top: 2px solid var(--ink); }
-.countries details { border-bottom: 2px solid var(--ink); }
-.countries summary { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 4px; font-size: 1.0625rem; font-weight: 700; cursor: pointer; list-style: none; }
-.countries summary::-webkit-details-marker { display: none; }
-.countries summary small { margin-left: auto; font-size: .875rem; font-weight: 400; }
-.countries summary::after { content: "+"; width: 1ch; font-size: 1.5rem; font-weight: 400; line-height: 1; text-align: center; }
-.countries details[open] summary::after { content: "−"; }
-.countries summary:focus-visible { outline-offset: -3px; }
-.countries ul { display: flex; flex-direction: column; gap: 8px; padding: 0 4px 14px; }
-.atlas .world { flex: none; margin-block: -8px; }
-.countries li { font-size: 1rem; line-height: 1.45; }
-.countries li b { font-weight: 800; }
-.countries li a { font-weight: 700; white-space: nowrap; }
-/* No computador o painel ocupa a altura do hero e nunca a estica: se faltar espaço, só a lista de países rola */
+/* No computador o painel ocupa a altura do hero e nunca a estica */
 @media (min-width: 1000px) {
   .side { position: relative; }
   .panel { position: absolute; inset: 0; }
-  .atlas { min-height: 0; }
-  .countries { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
 }
-/* Números em frase corrida */
-.sentence { font-size: clamp(2rem, 4.6vw, 4rem); line-height: 1.15; font-weight: 300; letter-spacing: -.025em; max-width: 24em; text-wrap: pretty; }
-.sentence b { font-weight: 800; font-variant-numeric: tabular-nums; }
 
 /* Cases: cada um é uma prova de tipo diferente */
 .soon-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 40px; }
 .tiles { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 700px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile-unilever, .tile-latam { grid-column: 1 / -1; } }
-@media (min-width: 1000px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tile-latam { grid-column: auto; } }
+@media (min-width: 700px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile-unilever, .tile-conexa { grid-column: 1 / -1; } }
+@media (min-width: 1000px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tile-conexa { grid-column: auto; } }
 .tile { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 360px; padding: 24px; border: 2px solid var(--ink); overflow: hidden; }
 .tile .mark { font-size: clamp(5rem, 9vw, 7.5rem); line-height: .82; letter-spacing: -.04em; font-weight: 800; }
 .tile footer { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -207,7 +151,10 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 .tile-rio .figures b { font-weight: 500; font-stretch: 87%; }
 .tile-rio:hover .tag { background: var(--ink); color: var(--green); }
 .tile-rio:focus-visible { outline-color: var(--ink); outline-offset: -8px; }
-.tile-latam .mark { color: var(--violet); }
+.tile-conexa { background: var(--proof); color: var(--ink); text-decoration: none; }
+.tile-conexa .figures { flex-direction: column; gap: 16px; }
+.tile-conexa .figures b { font-size: clamp(3.5rem, 5.2vw, 4.75rem); color: var(--violet); font-weight: 200; font-stretch: 75%; white-space: nowrap; }
+.tile-conexa:hover .tag { background: var(--ink); color: var(--proof); }
 /* Cases ainda sem página: a mesma arte, apagada. Ao publicar o case, troque <article> por <a href> e tire is-soon. */
 .tile.is-soon { border-color: rgb(11 11 12 / .3); }
 .tile.is-soon .mark { opacity: .28; }
@@ -267,13 +214,20 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 .prose { display: flex; flex-direction: column; gap: 20px; }
 .prose li { padding: 14px 0; border-bottom: 2px solid var(--ink); }
 .prose ul { border-top: 2px solid var(--ink); }
-.flow { display: grid; gap: 2px; background: var(--ink); border: 2px solid var(--ink); margin-top: 56px; }
+.flow { list-style: none; padding: 0; display: grid; gap: 2px; background: var(--ink); border: 2px solid var(--ink); margin-top: 56px; }
 @media (min-width: 900px) { .flow { grid-template-columns: repeat(3, 1fr); } }
-.flow li { background: var(--proof); padding: 24px; min-height: 180px; }
-.flow li:nth-child(2) { background: var(--green); }
-.flow li:nth-child(3) { background: var(--ink); color: var(--proof); }
+.flow > li { background: var(--proof); padding: 24px; min-height: 180px; }
+.flow > li:nth-child(2) { background: var(--green); }
+.flow > li:nth-child(3) { background: var(--ink); color: var(--proof); }
 .flow h3 { margin-bottom: 10px; }
 .flow p { font-size: 1rem; }
+/* Fluxo em quatro fases (case Conexa): cada fase leva uma lista curta de etapas */
+@media (min-width: 900px) { .flow-4 { grid-template-columns: repeat(4, 1fr); } }
+.flow-4 > li:nth-child(4) { background: var(--violet); color: #fff; }
+.flow-4 ul { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.flow-4 ul li { min-height: 0; padding: 0; font-size: 1rem; line-height: 1.4; }
+.flow-4 ul b { display: block; }
+.flow-note { margin-top: 16px; font-size: 1rem; max-width: 46em; }
 .screens { background: var(--green); display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 48px; }
 .screens figure { width: min(100%, 320px); display: flex; flex-direction: column; gap: 12px; font-size: 1rem; font-weight: 600; }
 .screens img { width: 100%; height: auto; border: 2px solid var(--ink); }
@@ -310,7 +264,16 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 .bar-fill { display: block; height: 100%; width: var(--v); background: var(--ink); }
 .bar-after .bar-fill { background: var(--violet); }
 .bar-after b { color: var(--violet); }
-@media (max-width: 600px) { .bar { grid-template-columns: minmax(0, 1fr) auto; } .bar > span:first-child { grid-column: 1 / -1; } }
+.compare-words .bar { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) 7rem; }
+/* Peça entregue, em largura cheia: e-mail em português ao lado da versão em espanhol */
+.shot-wide { margin-top: 56px; display: flex; flex-direction: column; gap: 12px; max-width: 1100px; }
+.shot-pair { border: 2px solid var(--ink); background: #E4E4E7; }
+.shot-pair img { display: block; width: 100%; height: auto; }
+/* Títulos das colunas no idioma da página, alinhados aos dois e-mails da imagem */
+.shot-langs { display: grid; grid-template-columns: 1fr 4.1% 1fr; align-items: center; padding: clamp(12px, 2.4vw, 28px) 6.1% clamp(8px, 1.2vw, 14px); font-size: clamp(1rem, 2.6vw, 2rem); font-weight: 500; line-height: 1.15; text-align: center; color: var(--ink); }
+.shot-arrow { font-weight: 300; }
+.shot-wide figcaption { font-size: 1rem; max-width: 46em; }
+@media (max-width: 600px) { .bar, .compare-words .bar { grid-template-columns: minmax(0, 1fr) auto; } .bar > span:first-child { grid-column: 1 / -1; } }
 
 /* Gráfico de resultado */
 .chart { margin-top: 56px; display: flex; flex-direction: column; gap: 16px; max-width: 880px; }
@@ -331,7 +294,6 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
-  .pin, .pin .pulse, .route .arc { animation: none; }
   .js .stat.is-on .stat-n, .js .stat.is-on .stat-t, .dot-btn[aria-current] span::after { animation: none; }
 }
 
@@ -345,13 +307,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
   .top { gap: 0 12px; }
   .langs { gap: 0; }
   .hero-main { gap: 28px; padding-block: 28px; }
-  .sentence { font-size: 1.75rem; line-height: 1.28; }
-  /* Bloco verde compacto, para os cases chegarem antes */
-  .where { gap: 16px; }
-  .where-count { font-size: 3rem; }
-  /* No celular os códigos no mapa bastam; a lista completa fica no computador */
-  .where-list { display: none; }
-  .panel, .numbers, .atlas { gap: 16px; }
+  .panel, .numbers { gap: 16px; }
   .section { padding-block: 56px; }
   .toc ol { flex-direction: column; }
   /* Botões empilhados com a mesma largura: um alvo de toque igual e fácil de comparar */
