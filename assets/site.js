@@ -73,7 +73,7 @@
     var cur = 0;
     [].forEach.call(panel.querySelectorAll('[data-js]'), function (el) { el.hidden = false; });
     if (still) { pauseBtn.hidden = true; panel.classList.add('is-stopped'); }
-    atlas.hidden = true;
+    if (atlas) atlas.hidden = true;
 
     var show = function (i, announce) {
       cur = (i + stats.length) % stats.length;
@@ -100,6 +100,8 @@
     numbers.addEventListener('focusin', function () { panel.classList.add('is-held'); });
     numbers.addEventListener('focusout', function (e) { if (!numbers.contains(e.relatedTarget)) panel.classList.remove('is-held'); });
 
+    // O atlas é opcional: só liga quando existe no painel
+    if (atlas && openBtn) {
     openBtn.addEventListener('click', function () {
       numbers.hidden = true; atlas.hidden = false;
       atlas.querySelector('.panel-title').focus();
@@ -132,6 +134,7 @@
       p.querySelector('summary').focus({ preventScroll: true });
       p.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
     });
+    }
   }
 
   var word = $('.flex-word');
