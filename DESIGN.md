@@ -267,6 +267,7 @@ The headline, a large sample glyph and a list of languages work as one tester. C
 - O menu e o índice dos cases marcam a seção atual com sublinhado violeta grosso (`aria-current`), via `assets/site.js`.
 - Cases sem página usam `article.tile.is-soon`: a mesma arte, apagada. Para publicar um case, troque o `article` por `<a href>` e tire `is-soon`.
 - Case Psyalive Conexa (dezembro de 2026) entrou no lugar do card da LATAM: fundo claro com números violeta finos (`.tile-conexa`). O case usa `.flow-4` (quatro fases com etapas), `.compare-words` (barras com números maiores) e `.shot-wide` (imagem em largura cheia).
+- Case In Pulse (dezembro de 2026): card amarelo (`.tile-inpulse`) ao lado da Unilever na primeira linha; a home usa grade de 6 colunas a partir de 1000px (Unilever e In Pulse ocupam 3, os outros 2). O case traz o botão amarelo do protótipo no hero (`.btn-proto`) e na faixa final (`.proto-band`), além de `.flow-5`, `.flow-cost`, `.callout`, `.decisions`, `.data-table` (vira cartões abaixo de 700px), `.shot-duo` e `.compare-rounds`.
 - `404.html` na raiz serve os três idiomas: o idioma vem do endereço (`/en/`, `/es/`) e os caminhos são absolutos (`/portfolio-pl/...`). Só frase de efeito ("Essa conversa saiu do roteiro") e dois botões, sem bloco verde.
 
 ## Hero e destaques (dezembro de 2026)
