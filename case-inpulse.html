@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;display=swap" rel="stylesheet">
-  <link href="assets/style.css?v=20261229a" rel="stylesheet">
+  <link href="assets/style.css?v=20261230a" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%235B2BE0'/%3E%3Cpath d='M7 26V7h8M7 16h6' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3Cpath d='M27 14a5.5 6.5 0 1 0 0 9' fill='none' stroke='%23fff' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="alternate" hreflang="pt-BR" href="case-inpulse.html">
   <link rel="alternate" hreflang="es" href="es/case-inpulse.html">
@@ -43,7 +43,7 @@
     </div>
   </header>
 
-  <main id="conteudo">
+  <main id="conteudo" class="case-grid">
 
     <section class="case-hero pad">
       <a class="back" href="index.html#trabalho">Voltar ao portfólio</a>
@@ -192,27 +192,18 @@
           <p>Por que 3 agentes: cada um encontra falhas diferentes, e três juntos encontram mais do que um sozinho.</p>
         </div>
       </div>
-      <figure class="compare compare-rounds">
-        <div class="bar"><span>Primeira versão</span><span class="bar-track"><span class="bar-fill" style="--v:65.0%"></span></span><b>26</b></div>
-        <div class="bar"><span>Rodada 1</span><span class="bar-track"><span class="bar-fill" style="--v:75.0%"></span></span><b>30</b></div>
-        <div class="bar"><span>Rodada 2</span><span class="bar-track"><span class="bar-fill" style="--v:77.5%"></span></span><b>31</b></div>
-        <div class="bar"><span>Rodada 3</span><span class="bar-track"><span class="bar-fill" style="--v:80.0%"></span></span><b>32</b></div>
-        <div class="bar"><span>Rodada 4</span><span class="bar-track"><span class="bar-fill" style="--v:80.0%"></span></span><b>32</b></div>
-        <div class="bar bar-after"><span>Rodada 5</span><span class="bar-track"><span class="bar-fill" style="--v:82.5%"></span></span><b>33</b></div>
-        <figcaption>Mediana das notas em cada rodada, em pontos de 40. A primeira versão teve uma só avaliação.</figcaption>
-      </figure>
-      <h3 class="sub">Rodada a rodada</h3>
       <div class="data-table-wrap">
         <table class="data-table data-table-rounds">
           <thead><tr><th scope="col">Rodada</th><th scope="col">Notas dos 3 agentes</th><th scope="col">Mediana</th><th scope="col">O que corrigi em seguida</th></tr></thead>
           <tbody>
-          <tr><td data-label="Rodada">1</td><td data-label="Notas dos 3 agentes">29, 30 e 31</td><td data-label="Mediana">30</td><td data-label="O que corrigi em seguida">Perda de dados entre abas e no perfil</td></tr>
-          <tr><td data-label="Rodada">2</td><td data-label="Notas dos 3 agentes">30, 31 e 33</td><td data-label="Mediana">31</td><td data-label="O que corrigi em seguida">Busca, tarefas salvas e página Como funciona</td></tr>
-          <tr><td data-label="Rodada">3</td><td data-label="Notas dos 3 agentes">32, 32 e 33</td><td data-label="Mediana">32</td><td data-label="O que corrigi em seguida">Rascunhos e filtros no celular</td></tr>
-          <tr><td data-label="Rodada">4</td><td data-label="Notas dos 3 agentes">32, 32 e 33</td><td data-label="Mediana">32</td><td data-label="O que corrigi em seguida">Avisos de decisão definitiva</td></tr>
-          <tr class="is-final"><td data-label="Rodada">5</td><td data-label="Notas dos 3 agentes">32, 33 e 33</td><td data-label="Mediana">33</td><td data-label="O que corrigi em seguida">Nota final</td></tr>
+          <tr><td data-label="Rodada">1</td><td data-label="Notas dos 3 agentes">29, 30 e 31</td><td data-label="Mediana"><span class="cell-bar"><b>30</b><span class="bar-track"><span class="bar-fill" style="--v:75.0%"></span></span></span></td><td data-label="O que corrigi em seguida">Perda de dados entre abas e no perfil</td></tr>
+          <tr><td data-label="Rodada">2</td><td data-label="Notas dos 3 agentes">30, 31 e 33</td><td data-label="Mediana"><span class="cell-bar"><b>31</b><span class="bar-track"><span class="bar-fill" style="--v:77.5%"></span></span></span></td><td data-label="O que corrigi em seguida">Busca, tarefas salvas e página Como funciona</td></tr>
+          <tr><td data-label="Rodada">3</td><td data-label="Notas dos 3 agentes">32, 32 e 33</td><td data-label="Mediana"><span class="cell-bar"><b>32</b><span class="bar-track"><span class="bar-fill" style="--v:80.0%"></span></span></span></td><td data-label="O que corrigi em seguida">Rascunhos e filtros no celular</td></tr>
+          <tr><td data-label="Rodada">4</td><td data-label="Notas dos 3 agentes">32, 32 e 33</td><td data-label="Mediana"><span class="cell-bar"><b>32</b><span class="bar-track"><span class="bar-fill" style="--v:80.0%"></span></span></span></td><td data-label="O que corrigi em seguida">Avisos de decisão definitiva</td></tr>
+          <tr class="is-final"><td data-label="Rodada">5</td><td data-label="Notas dos 3 agentes">32, 33 e 33</td><td data-label="Mediana"><span class="cell-bar"><b>33</b><span class="bar-track"><span class="bar-fill" style="--v:82.5%"></span></span></span></td><td data-label="O que corrigi em seguida">Nota final</td></tr>
           </tbody>
         </table>
+        <p class="table-note">A barra mostra a mediana de cada rodada, em pontos de 40. O traço marca os 26 pontos da primeira versão.</p>
       </div>
       <h3 class="sub">O que mudou desde a primeira versão</h3>
       <dl class="decisions">
@@ -282,6 +273,6 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 21V5M6 11l6-6 6 6"/></svg>
   </a>
 
-  <script src="assets/site.js?v=20261229a"></script>
+  <script src="assets/site.js?v=20261230a"></script>
 </body>
 </html>

@@ -371,3 +371,20 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 .proto-band { margin-top: 72px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; padding: clamp(24px, 4vw, 48px); background: var(--yellow); border: 2px solid var(--ink); }
 .proto-band h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
 .proto-band p { font-size: 1.125rem; max-width: 36em; margin-top: 8px; }
+
+/* Grade dos cases longos (Psyalive e In Pulse): só duas larguras.
+   Blocos estreitos alinham à coluna do texto; prints, tabelas e listas ocupam a largura toda. */
+@media (min-width: 900px) {
+  .case-grid .compare, .case-grid .doc-sample, .case-grid .callout { margin-left: calc((100% - 56px) * .4 + 56px); max-width: none; }
+}
+.case-grid .shot-wide, .case-grid .data-table-wrap, .case-grid .decisions, .case-grid .shot-duo { max-width: none; }
+/* Print do computador e do celular com a mesma altura: colunas na proporção de cada imagem */
+@media (min-width: 800px) { .case-grid .shot-duo { grid-template-columns: minmax(0, 1.6fr) minmax(0, .518fr); } }
+.sub { font-size: clamp(1.375rem, 2vw, 1.75rem); }
+/* Mediana com barra dentro da tabela de rodadas; o traço marca a primeira versão */
+.cell-bar { display: flex; align-items: center; gap: 12px; }
+.cell-bar b { min-width: 2ch; }
+.cell-bar .bar-track { position: relative; width: clamp(80px, 12vw, 160px); height: 16px; background: #fff; }
+.cell-bar .bar-track::after { content: ""; position: absolute; top: -6px; bottom: -6px; left: 65%; width: 2px; background: var(--ink); }
+.data-table tr.is-final .bar-fill { background: var(--violet); }
+.table-note { margin-top: 12px; font-size: 1rem; }
