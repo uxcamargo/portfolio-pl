@@ -76,6 +76,7 @@
         <li><a href="#parte-2">Cómo lo conduje</a></li>
         <li><a href="#parte-3">IA con dirección</a></li>
         <li><a href="#parte-4">La solución</a></li>
+        <li><a href="#design-system">Design system</a></li>
         <li><a href="#parte-5">Lo que quedó fuera</a></li>
         <li><a href="#parte-6">Evaluación heurística</a></li>
         <li><a href="#parte-7">Lo que falta probar</a></li>
@@ -167,6 +168,24 @@
         <div><dt>El pedido vago genera ajustes sin fin</dt><dd>Cada entrega dice cómo saber que está lista.</dd></div>
         <div><dt>Sesgo en la elección</dt><dd>La startup ve que la matrícula es válida, pero no dónde estudia la persona.</dd></div>
       </dl>
+    </section>
+
+    <section id="design-system" class="section pad rule">
+      <div class="chapter">
+        <h2>Llevé el design system a Figma con un plugin</h2>
+        <div class="prose">
+          <p>Con las pantallas listas en código, armé el design system de la plataforma en Figma: colores, tipografía y componentes.</p>
+          <ul>
+            <li><b>Plugin de importación.</b> Creé con Claude Code un plugin de Figma que importa el design system al archivo.</li>
+            <li><b>Comparación con el sitio.</b> Con el mismo plugin, Claude Code comparó el archivo con el sitio y señaló las diferencias a corregir.</li>
+            <li><b>Menos tokens y menos llamadas.</b> El trabajo corre dentro de Figma, por el plugin, y no llamada a llamada por el conector. Así se ahorran tokens y funciona en los planes básicos de Figma, que limitan las llamadas por el conector.</li>
+          </ul>
+        </div>
+      </div>
+      <figure class="shot-wide">
+        <div class="shot-pair"><img src="../assets/case/inpulse-design-system.png" width="1615" height="806" loading="lazy" alt="Design system de In Pulse en Figma. A la izquierda, los colores en cuatro grupos: marca en amarillo, texto y borde en verde oscuro, fondo y estado. A la derecha, los componentes: marca, botón del menú, título de la página y botones primario, secundario y de peligro."></div>
+        <figcaption>El design system de In Pulse en Figma: los colores a la izquierda y los componentes a la derecha.</figcaption>
+      </figure>
     </section>
 
     <section id="parte-5" class="section pad rule">

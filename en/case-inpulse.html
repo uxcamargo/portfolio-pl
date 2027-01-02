@@ -76,6 +76,7 @@
         <li><a href="#parte-2">How I ran it</a></li>
         <li><a href="#parte-3">AI with direction</a></li>
         <li><a href="#parte-4">The solution</a></li>
+        <li><a href="#design-system">Design system</a></li>
         <li><a href="#parte-5">What I left out</a></li>
         <li><a href="#parte-6">Heuristic evaluation</a></li>
         <li><a href="#parte-7">What still needs proof</a></li>
@@ -167,6 +168,24 @@
         <div><dt>Vague requests mean endless revisions</dt><dd>Every deliverable says how to know it's done.</dd></div>
         <div><dt>Bias in choosing</dt><dd>The startup sees that the enrollment is valid, but not where the person studies.</dd></div>
       </dl>
+    </section>
+
+    <section id="design-system" class="section pad rule">
+      <div class="chapter">
+        <h2>I took the design system to Figma with a plugin</h2>
+        <div class="prose">
+          <p>With the screens built in code, I assembled the platform’s design system in Figma: colors, typography and components.</p>
+          <ul>
+            <li><b>Import plugin.</b> I built a Figma plugin with Claude Code that imports the design system into the file.</li>
+            <li><b>Comparison with the site.</b> Through the same plugin, Claude Code compared the file with the site and flagged the differences to fix.</li>
+            <li><b>Fewer tokens and fewer calls.</b> The work runs inside Figma, through the plugin, not call by call through the connector. That saves tokens and works on Figma’s basic plans, which limit connector calls.</li>
+          </ul>
+        </div>
+      </div>
+      <figure class="shot-wide">
+        <div class="shot-pair"><img src="../assets/case/inpulse-design-system.png" width="1615" height="806" loading="lazy" alt="In Pulse design system in Figma. On the left, the colors in four groups: brand in yellow, text and border in dark green, background and state. On the right, the components: brand, menu button, page title and primary, secondary and danger buttons."></div>
+        <figcaption>The In Pulse design system in Figma: colors on the left, components on the right.</figcaption>
+      </figure>
     </section>
 
     <section id="parte-5" class="section pad rule">
